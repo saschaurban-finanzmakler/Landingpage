@@ -2100,9 +2100,10 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
     const r=$('pk-inc'), want=PK.st==='selbst'?'y':'m';
     if(want!==PK.mode){ PK.keep[PK.mode]=+r.value; PK.mode=want; if(want==='y'){r.min=10000;r.max=150000;r.step=500;} else {r.min=1000;r.max=12000;r.step=100;} r.value=PK.keep[want]; }
     const raw=+r.value, inc=PK.mode==='y'?raw/12:raw, y=PKY[PK.yr], age=+$('pk-age').value, kids=+$('pk-kids').value, zb=+$('pk-zb').value;
+    ['pk-inc','pk-age','pk-kids','pk-zb'].forEach(id=>{const s=$(id);s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%');});
     $('pk-incO').textContent=e0(raw); $('pk-ageO').textContent=age+' J.'; $('pk-kidsO').textContent=kids===0?'keine':kids; $('pk-zbO').textContent=pc(zb);
     $('pk-incL').textContent=PK.st==='selbst'?'Gewinn pro Jahr (nicht Umsatz)':'Bruttogehalt pro Monat';
-    $('pk-incH').textContent=PK.st==='selbst'?'Dein Gewinn laut Steuerbescheid. Ohne Nachweis berechnet die Kasse den Höchstbeitrag. Gerechnet wird mit 14,6 % inklusive Krankengeld.':PK.st==='beamt'?'Deine Bruttobezüge pro Monat.':'Inklusive anteiliger Sonderzahlungen wie Urlaubs- oder Weihnachtsgeld.';
+    $('pk-incH').textContent=PK.st==='selbst'?'Dein Gewinn laut Steuerbescheid. Ohne Nachweis berechnet die Kasse den Höchstbeitrag. Gerechnet wird mit '+pc(14.6+zb)+' Krankenversicherung (14,6 % + '+pc(zb)+' Zusatzbeitrag) inklusive Krankengeld, plus Pflegeversicherung.':PK.st==='beamt'?'Deine Bruttobezüge pro Monat.':'Inklusive anteiliger Sonderzahlungen wie Urlaubs- oder Weihnachtsgeld.';
     let base=Math.min(inc,y.bbg); const capped=inc>=y.bbg; let floor=false;
     if(PK.st!=='ang'&&base<y.min){base=y.min;floor=true;}
     const kvRate=PK.st==='beamt'?14.0:14.6;
