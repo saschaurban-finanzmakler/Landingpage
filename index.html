@@ -1169,6 +1169,46 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
 @media(min-width:620px){.ap-app-feat{grid-template-columns:1fr 1fr}}
 .ap-app-feat li{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;line-height:1.35;font-weight:500;background:#f5f5f7;border-radius:12px;padding:10px 12px}
 .ap-app-feat i{font-style:normal;color:#0071e3;font-weight:700}
+
+.pk-calc{display:grid;gap:14px}
+@media(min-width:760px){.pk-calc{grid-template-columns:1fr 1fr;align-items:start}}
+.pk-card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:18px}
+.pk-seg{display:grid;grid-template-columns:repeat(3,1fr);background:#f5f5f7;border-radius:12px;padding:3px;gap:3px}
+.pk-seg2{grid-template-columns:1fr 1fr}
+.pk-seg button{font:inherit;font-size:.86rem;font-weight:600;border:0;border-radius:10px;padding:10px 4px;background:none;color:#424245;cursor:pointer}
+.pk-seg button.on{background:#fff;color:#1d1d1f;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pk-f{margin-top:16px}
+.pk-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.pk-row label{font-size:.85rem;font-weight:600;color:#424245}
+.pk-row output{font-weight:700;color:#0071e3}
+.pk-f input[type=range]{width:100%;accent-color:#0071e3}
+.pk-hint{font-size:.76rem;color:#86868b;margin-top:4px;line-height:1.4}
+.pk-bigl{font-size:.88rem;font-weight:600;color:#86868b;margin-bottom:6px}
+.pk-big{font-size:clamp(2.4rem,10vw,3.2rem);font-weight:700;letter-spacing:-.04em;line-height:1;background:linear-gradient(135deg,#0071e3,#30B0C7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pk-bigs{color:#6e6e73;margin-top:6px;font-size:.93rem}
+.pk-lines{margin-top:16px;display:grid;gap:8px}
+.pk-ln{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:10px 12px;border-radius:12px;background:#f5f5f7;color:#1d1d1f}
+.pk-ln b{white-space:nowrap}
+.pk-ln.pk-ag{background:rgba(31,164,99,.08)}.pk-ln.pk-ag b{color:#1fa463}
+.pk-badge{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;font-size:.88rem;line-height:1.45}
+.pk-badge i{font-style:normal;font-weight:800}
+.pk-ok{background:rgba(31,164,99,.1);color:#11643c}.pk-no{background:rgba(255,159,10,.12);color:#8a5a00}.pk-info{background:rgba(0,113,227,.08);color:#0b4a8f}
+.pk-h{font-size:1.25rem;letter-spacing:-.02em;margin:6px 0 0;color:#1d1d1f}
+.pk-cmp{display:grid;gap:10px}
+.pk-cr{background:#f5f5f7;border-radius:18px;padding:14px 16px}
+.pk-cr h3{font-size:1rem;margin:0 0 8px;color:#1d1d1f}
+.pk-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk-col{border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.4}
+.pk-col b{display:block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;opacity:.75}
+.pk-g{background:#fff;color:#424245}.pk-p{background:rgba(0,113,227,.09);color:#0b3d75}
+.pk-who{display:grid;gap:10px}
+@media(min-width:700px){.pk-who{grid-template-columns:1fr 1fr}}
+.pk-who div{background:#f5f5f7;border-radius:16px;padding:14px 16px}
+.pk-who b{display:block;color:#1d1d1f;margin-bottom:4px}
+.pk-who span{color:#6e6e73;font-size:.9rem;line-height:1.45}
+.pk-warn{border-radius:20px;padding:18px 20px;background:#1d1d1f;color:#f5f5f7}
+.pk-warn h3{font-size:1.1rem;margin:0 0 8px;color:#f5f5f7}
+.pk-warn ul{margin:0;padding-left:18px;color:#c7c7cc;line-height:1.55;font-size:.92rem}
 @media (prefers-reduced-motion:reduce){.ap-gears i,.ap-next span{animation:none}}
 </style>
 </head>
@@ -1375,7 +1415,7 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
       <div class="ap-calcs">
         <button class="ap-calc rv-up" data-open="rente"><span class="ap-ic" style="--c:#0A84FF"><svg><use href="#i-trend"/></svg></span><b>Wie groß ist meine Rentenlücke?</b><span>Was dir im Alter fehlt und wie viel du dafür heute zurücklegen müsstest.</span><i>Rentenrechner ›</i></button>
         <button class="ap-calc rv-up" style="--d:.08s" data-open="immo"><span class="ap-ic" style="--c:#5E5CE6"><svg><use href="#i-home"/></svg></span><b>Wie rechnet sich eine Immobilie für mich?</b><span>Wer deine Wohnung bezahlt und was du am Ende selbst beisteuerst.</span><i>Immobilienrechner ›</i></button>
-        <button class="ap-calc rv-up" style="--d:.16s" data-open="avd"><span class="ap-ic" style="--c:#30B0C7"><svg><use href="#i-way"/></svg></span><b>Was zahlt mir der Staat ins AVD?</b><span>Zulagen fürs neue Altersvorsorgedepot ab 2027, inklusive Riester-Vergleich.</span><i>AVD-Rechner <em>Neu</em> ›</i></button>
+        <button class="ap-calc rv-up" style="--d:.16s" data-open="avd"><span class="ap-ic" style="--c:#30B0C7"><svg><use href="#i-way"/></svg></span><b>Was zahlt mir der Staat ins AVD?</b><span>Zulagen fürs neue Altersvorsorgedepot ab 2027, inklusive Riester-Vergleich.</span><i>AVD-Rechner <em>Neu</em> ›</i></button><button class="ap-calc rv-up" style="--d:.24s" data-open="pkv"><span class="ap-ic" style="--c:#1fa463"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><b>GKV oder PKV?</b><span>Was du in der gesetzlichen Kasse zahlst und ob die private Krankenversicherung für dich passt.</span><i>Krankenversicherungs-Rechner <em>Neu</em> ›</i></button>
       </div>
     </div>
   </section>
@@ -1419,7 +1459,7 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
   <div class="sheet-in">
     <div class="sheet-bar">
       <div class="tabs" id="tabs" role="tablist">
-        <button data-go="termin">Termin</button><button data-go="ueber">Über mich</button><button data-go="ganz">Überblick</button><button data-go="bu">BU</button><button data-go="rente">Rente</button><button data-go="avd">AVD</button><button data-go="immo">Immobilie</button><button data-go="kinder">Kinder</button><button data-go="plan">Zukunftsplan</button>
+        <button data-go="termin">Termin</button><button data-go="ueber">Über mich</button><button data-go="ganz">Überblick</button><button data-go="bu">BU</button><button data-go="rente">Rente</button><button data-go="avd">AVD</button><button data-go="pkv">GKV/PKV</button><button data-go="immo">Immobilie</button><button data-go="kinder">Kinder</button><button data-go="plan">Zukunftsplan</button>
       </div>
       <button class="close" id="close" aria-label="Schließen" autofocus><svg class="i"><use href="#i-x"/></svg></button>
     </div>
@@ -1932,6 +1972,52 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
           </div>
         </div>
       </section>
+
+      <section class="topic" data-topic="pkv" hidden data-wa="Hallo Sascha, ich möchte prüfen lassen, ob die PKV für mich passt." data-cta="Lohnt sich die PKV für dich? Wir rechnen es durch." data-btn="PKV-Check anfragen">
+        <div class="t-head"><span class="chip" style="--c:#0A84FF">GKV/PKV</span><h2>Was zahlst du in der gesetzlichen Krankenkasse?</h2></div>
+        <p class="t-intro">Rechne in 30 Sekunden aus, was dich die GKV kostet. Und finde heraus, ob die private Krankenversicherung für dich eine Option ist.</p>
+        <div class="pk-calc">
+          <div class="pk-card">
+            <div class="pk-f" style="margin-top:0"><div class="pk-row"><label>Ich bin …</label></div>
+              <div class="pk-seg" id="pk-st"><button type="button" data-v="ang" class="on">angestellt</button><button type="button" data-v="selbst">selbstständig</button><button type="button" data-v="beamt">verbeamtet</button></div></div>
+            <div class="pk-f"><div class="pk-row"><label for="pk-inc" id="pk-incL">Bruttogehalt pro Monat</label><output id="pk-incO"></output></div>
+              <input type="range" id="pk-inc" min="1000" max="12000" step="100" value="4500"><div class="pk-hint" id="pk-incH"></div></div>
+            <div class="pk-f"><div class="pk-row"><label for="pk-age">Dein Alter</label><output id="pk-ageO"></output></div>
+              <input type="range" id="pk-age" min="18" max="67" step="1" value="32"></div>
+            <div class="pk-f"><div class="pk-row"><label for="pk-kids">Kinder</label><output id="pk-kidsO"></output></div>
+              <input type="range" id="pk-kids" min="0" max="5" step="1" value="1"><div class="pk-hint">Wichtig für die Pflegeversicherung: Kinderlose zahlen mehr, ab dem 2. Kind wird es günstiger.</div></div>
+            <div class="pk-f"><div class="pk-row"><label for="pk-zb">Zusatzbeitrag deiner Kasse</label><output id="pk-zbO"></output></div>
+              <input type="range" id="pk-zb" min="2" max="4.4" step="0.1" value="2.9"><div class="pk-hint">2,9 % ist der offizielle Durchschnitt. Viele Kassen verlangen tatsächlich mehr.</div></div>
+            <div class="pk-f"><div class="pk-row"><label>Jahr</label></div>
+              <div class="pk-seg pk-seg2" id="pk-yr"><button type="button" data-v="2026">2026</button><button type="button" data-v="2027" class="on">ab 2027</button></div></div>
+          </div>
+          <div class="pk-card" aria-live="polite">
+            <div class="pk-bigl" id="pk-bigL">Dein Anteil in der GKV</div>
+            <div class="pk-big" id="pk-big">–</div>
+            <div class="pk-bigs" id="pk-bigS"></div>
+            <div class="pk-lines" id="pk-lines"></div>
+            <div id="pk-badges"></div>
+          </div>
+        </div>
+        <div class="lbl-s">Der Vergleich</div>
+        <h3 class="pk-h">Die großen Unterschiede zwischen GKV und PKV</h3>
+        <div class="pk-cmp"><div class="pk-cr"><h3>Wonach sich dein Beitrag richtet</h3><div class="pk-two"><div class="pk-col pk-g"><b>GKV</b>Nach deinem Einkommen. Mehr verdienen heißt mehr zahlen, bis zur Höchstgrenze.</div><div class="pk-col pk-p"><b>PKV</b>Nach Alter beim Einstieg, Gesundheit und gewähltem Tarif, nicht nach deinem Gehalt.</div></div></div><div class="pk-cr"><h3>Deine Leistungen</h3><div class="pk-two"><div class="pk-col pk-g"><b>GKV</b>Gesetzlich festgelegt. Der Gesetzgeber kann Leistungen kürzen.</div><div class="pk-col pk-p"><b>PKV</b>Vertraglich garantiert, ein Leben lang. Niemand darf sie dir nachträglich streichen.</div></div></div><div class="pk-cr"><h3>Im Krankenhaus</h3><div class="pk-two"><div class="pk-col pk-g"><b>GKV</b>Mehrbettzimmer, behandelt wird vom diensthabenden Arzt.</div><div class="pk-col pk-p"><b>PKV</b>Je nach Tarif Ein- oder Zweibettzimmer und Chefarzt-Behandlung.</div></div></div><div class="pk-cr"><h3>Zähne</h3><div class="pk-two"><div class="pk-col pk-g"><b>GKV</b>Fester Zuschuss beim Zahnersatz. Den Rest zahlst du oft selbst.</div><div class="pk-col pk-p"><b>PKV</b>Je nach Tarif hohe Erstattung, auch für Implantate und Inlays.</div></div></div><div class="pk-cr"><h3>Arzttermine</h3><div class="pk-two"><div class="pk-col pk-g"><b>GKV</b>Beim Facharzt oft lange Wartezeiten.</div><div class="pk-col pk-p"><b>PKV</b>Meist deutlich schneller ein Termin, freie Arztwahl.</div></div></div><div class="pk-cr"><h3>Geld zurück</h3><div class="pk-two"><div class="pk-col pk-g"><b>GKV</b>In der Regel keine Rückerstattung, wenn du gesund bleibst.</div><div class="pk-col pk-p"><b>PKV</b>Viele Tarife zahlen Beiträge zurück, wenn du keine Rechnungen einreichst.</div></div></div><div class="pk-cr"><h3>Familie</h3><div class="pk-two"><div class="pk-col pk-g"><b>GKV</b>Kinder und Partner ohne eigenes Einkommen sind oft kostenlos mitversichert.</div><div class="pk-col pk-p"><b>PKV</b>Jede Person braucht einen eigenen Vertrag, auch die Kinder.</div></div></div></div>
+        <h3 class="pk-h">Für wen die PKV besonders interessant ist</h3>
+        <div class="pk-who">
+          <div><b>Beamt:innen</b><span>Die Beihilfe übernimmt meist 50 bis 80 % deiner Krankheitskosten. Du versicherst nur den Rest, oft deutlich günstiger als die GKV.</span></div>
+          <div><b>Gutverdiener</b><span>Angestellte über der Versicherungspflichtgrenze. Auch in der PKV zahlt der Arbeitgeber die Hälfte, bis zu einem Höchstbetrag.</span></div>
+          <div><b>Selbstständige</b><span>In der GKV zahlst du alles allein und mindestens den Mindestbeitrag. In der PKV wählst du Leistung und Selbstbehalt selbst.</span></div>
+          <div><b>Junge und Gesunde</b><span>Wer früh und gesund einsteigt, bekommt die besten Konditionen und baut von Anfang an Rücklagen fürs Alter auf.</span></div>
+        </div>
+        <div class="pk-warn"><h3>Ehrlich gesagt: Darauf musst du achten</h3><ul>
+          <li>Für die PKV gibt es eine Gesundheitsprüfung. Vorerkrankungen können zu Zuschlägen oder einer Ablehnung führen.</li>
+          <li>Die Beiträge steigen im Laufe der Jahre. Mit dem richtigen Tarif und Beitragsentlastung im Alter lässt sich das planen.</li>
+          <li>Der Weg zurück in die GKV ist schwer, ab 55 praktisch ausgeschlossen. Der Wechsel sollte gut überlegt sein.</li>
+          <li>Mit Familie und Alleinverdienst kann die GKV günstiger sein, weil Kinder dort oft beitragsfrei sind.</li></ul></div>
+        <p class="t-intro">Genau deshalb rechnen wir das für dich individuell durch und vergleichen die Tarife am Markt. Kostenlos und ohne Druck.</p>
+        <p class="b-note" id="pk-note"></p>
+      </section>
+
       <section class="topic legal" data-topic="impressum" hidden data-wa="Hallo Sascha, ich habe eine Frage." data-cta="Fragen? Schreib mir direkt." data-btn="Per WhatsApp schreiben">
         <div class="t-head"><span class="chip" style="--c:#5E9FE6">Rechtliches</span><h2>Impressum</h2></div>
         <h3>Angaben gemäß § 5 DDG</h3>
@@ -2000,6 +2086,48 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
   const $=id=>document.getElementById(id);
   const sheet=$('sheet'), topics=[...document.querySelectorAll('.topic')];
   let waOverride=null, cur=null;
+
+  // GKV/PKV-Rechner
+  const PK={st:'ang',yr:2027,mode:'m',keep:{m:4500,y:50000}};
+  const PKY={2026:{bbg:5812.5,jaeg:77400,min:1318.33,src:'Werte 2026'},2027:{bbg:6375,jaeg:84150,min:1318.33,src:'Werte 2027 laut Kabinettsbeschluss vom 7.10.2026 (Bundesrat steht noch aus)'}};
+  function pkSeg(id,key,num){ const el=$(id); if(!el) return; el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); PK[key]=num?+b.dataset.v:b.dataset.v; pkvCalc(); })); }
+  pkSeg('pk-st','st'); pkSeg('pk-yr','yr',true);
+  ['pk-inc','pk-age','pk-kids','pk-zb'].forEach(id=>{ if($(id)) $(id).addEventListener('input',pkvCalc); });
+  function pkvCalc(){
+    if(!$('pk-inc')) return;
+    const e0=v=>Math.round(v).toLocaleString('de-DE')+' €', e2=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €', pc=v=>v.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2})+' %';
+    const r=$('pk-inc'), want=PK.st==='selbst'?'y':'m';
+    if(want!==PK.mode){ PK.keep[PK.mode]=+r.value; PK.mode=want; if(want==='y'){r.min=10000;r.max=150000;r.step=1000;} else {r.min=1000;r.max=12000;r.step=100;} r.value=PK.keep[want]; }
+    const raw=+r.value, inc=PK.mode==='y'?raw/12:raw, y=PKY[PK.yr], age=+$('pk-age').value, kids=+$('pk-kids').value, zb=+$('pk-zb').value;
+    $('pk-incO').textContent=e0(raw); $('pk-ageO').textContent=age+' J.'; $('pk-kidsO').textContent=kids===0?'keine':kids; $('pk-zbO').textContent=pc(zb);
+    $('pk-incL').textContent=PK.st==='selbst'?'Gewinn pro Jahr (nicht Umsatz)':'Bruttogehalt pro Monat';
+    $('pk-incH').textContent=PK.st==='selbst'?'Dein Gewinn laut Steuerbescheid. Ohne Nachweis berechnet die Kasse den Höchstbeitrag. Gerechnet wird mit 14,6 % inklusive Krankengeld.':PK.st==='beamt'?'Deine Bruttobezüge pro Monat.':'Inklusive anteiliger Sonderzahlungen wie Urlaubs- oder Weihnachtsgeld.';
+    let base=Math.min(inc,y.bbg); const capped=inc>=y.bbg; let floor=false;
+    if(PK.st!=='ang'&&base<y.min){base=y.min;floor=true;}
+    const kvRate=PK.st==='beamt'?14.0:14.6;
+    let pv=3.6; const kl=kids===0&&age>=23; if(kl) pv+=0.6; if(kids>=2) pv-=(Math.min(kids,5)-1)*0.25;
+    const kv=base*(kvRate+zb)/100, pvT=base*pv/100, total=kv+pvT; let own=total, ag=0;
+    if(PK.st==='ang'){ ag=kv/2+base*1.8/100; own=total-ag; }
+    $('pk-bigL').textContent=PK.st==='ang'?'Dein Anteil in der GKV':'Das zahlst du in der GKV';
+    $('pk-big').textContent=e0(own); $('pk-bigS').textContent='pro Monat · '+e0(own*12)+' im Jahr';
+    let L='<div class="pk-ln"><span>Krankenversicherung ('+pc(kvRate+zb)+(PK.st==='ang'?', davon deine Hälfte':'')+')</span><b>'+e2(PK.st==='ang'?kv/2:kv)+'</b></div>';
+    L+='<div class="pk-ln"><span>Pflegeversicherung'+(kl?' (inkl. Kinderlosenzuschlag)':'')+'</span><b>'+e2(PK.st==='ang'?pvT-base*1.8/100:pvT)+'</b></div>';
+    if(PK.st==='ang') L+='<div class="pk-ln pk-ag"><span>+ Arbeitgeber zahlt zusätzlich</span><b>'+e2(ag)+'</b></div><div class="pk-ln"><span>Gesamtbeitrag an die Kasse</span><b>'+e2(total)+'</b></div>';
+    $('pk-lines').innerHTML=L;
+    const B=[]; let t='';
+    if(capped) B.push(['info','Dein Einkommen liegt über der Beitragsbemessungsgrenze von '+e0(y.bbg)+'/Monat. Du zahlst bereits den Höchstbeitrag.']);
+    if(floor) B.push(['info','Unter '+e0(y.min)+' im Monat gilt der Mindestbeitrag. Du zahlst also mindestens diesen Betrag.']);
+    if(PK.st==='ang'){ const yi=inc*12;
+      if(yi>y.jaeg){ const mz=y.bbg*(14.6+zb)/200+y.bbg*1.8/100; B.push(['ok','<i>✓</i><span>Du liegst über der Versicherungspflichtgrenze ('+e0(y.jaeg)+'/Jahr). Du kannst in die PKV wechseln. Dein Arbeitgeber zahlt auch dort die Hälfte, bis zu '+e0(mz)+' im Monat.</span>']); t='Ich liege über der Versicherungspflichtgrenze.'; }
+      else { B.push(['no','<i>!</i><span>Für die PKV fehlen dir noch '+e0(y.jaeg-yi)+' Jahresgehalt (Grenze: '+e0(y.jaeg)+'). Bis dahin lohnt sich der Blick auf Zusatzversicherungen, zum Beispiel für Zähne oder Krankenhaus.</span>']); t='Ich liege noch unter der Versicherungspflichtgrenze.'; } }
+    else if(PK.st==='selbst'){ B.push(['ok','<i>✓</i><span>Als Selbstständige:r kannst du jederzeit in die PKV wechseln, unabhängig vom Einkommen.</span>']); t='Ich bin selbstständig.'; }
+    else { B.push(['ok','<i>✓</i><span>Als Beamt:in zahlst du in der GKV den vollen Beitrag allein. In der PKV übernimmt die Beihilfe meist 50 bis 80 % der Kosten, du versicherst nur den Rest.</span>']); t='Ich bin verbeamtet.'; }
+    $('pk-badges').innerHTML=B.map(b=>'<div class="pk-badge pk-'+b[0]+'">'+b[1]+'</div>').join('');
+    const st={ang:'angestellt',selbst:'selbstständig',beamt:'verbeamtet'}[PK.st];
+    waOverride='Hallo Sascha, ich habe den GKV-Rechner genutzt: '+st+', '+(PK.mode==='y'?e0(raw)+' Gewinn im Jahr':e0(inc)+' im Monat')+', '+age+' Jahre, '+(kids?kids+' Kind(er)':'keine Kinder')+'. In der GKV zahle ich laut Rechner ca. '+e0(own)+' im Monat. '+t+' Ich möchte prüfen lassen, ob die PKV für mich passt.';
+    $('pk-note').textContent='Modellrechnung, keine Beratung. '+y.src+': Beitragsbemessungsgrenze '+e2(y.bbg)+'/Monat, Versicherungspflichtgrenze '+e0(y.jaeg)+'/Jahr, allgemeiner Beitragssatz 14,6 % (Beamt:innen ermäßigt 14,0 %), durchschnittlicher Zusatzbeitrag 2,9 %, Pflegeversicherung 3,6 % (Arbeitgeber 1,8 %), Kinderlosenzuschlag 0,6 % ab 23 Jahren, Abschlag 0,25 % je Kind ab dem 2. Kind (vereinfacht: alle Kinder unter 25). Mindestbemessungsgrundlage für freiwillig Versicherte 1.318,33 €/Monat (Wert 2026). Für freiwillig Versicherte zählen auch Einnahmen wie Mieten oder Kapitalerträge. Beihilfesätze unterscheiden sich je nach Dienstherr und Familiensituation.';
+    if(cur==='pkv') setCta(topics.find(x=>x.dataset.topic==='pkv'));
+  }
   // 10-Sekunden-Test (BU & Rente)
   const QZ={};
   document.querySelectorAll('.qz').forEach(box=>{
@@ -2064,7 +2192,7 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
     waOverride=null; cur=id; $('cta-cal').hidden=(id==='termin');
     topics.forEach(x=>x.hidden=x!==t);
     document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));
-    if(id==='rente') rente(); else if(id==='kinder') kinder(); else if(id==='immo') immoCalc(); else if(id==='avd') avd(); else if(id==='bu') buCheck(); else setCta(t);
+    if(id==='rente') rente(); else if(id==='kinder') kinder(); else if(id==='immo') immoCalc(); else if(id==='avd') avd(); else if(id==='bu') buCheck(); else if(id==='pkv') pkvCalc(); else setCta(t);
     $('sheet-body').scrollTop=0;
     const tab=document.querySelector('#tabs button[data-go="'+id+'"]'); if(tab) tab.scrollIntoView({block:'nearest',inline:'center'});
     if(!sheet.open){ if(sheet.showModal) sheet.showModal(); else sheet.setAttribute('open',''); }
@@ -2212,7 +2340,7 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
   });
   avKids(); avd();
 
-  const map={ueber:'ueber','ueber-mich':'ueber',about:'ueber',termin:'termin',termine:'termin',buchen:'termin',avd:'avd',altersvorsorgedepot:'avd',ganzheitlich:'ganz',ganz:'ganz',bu:'bu',rente:'rente',immo:'immo',kinder:'kinder',plan:'plan',zukunftsplan:'plan',impressum:'impressum',datenschutz:'datenschutz'};
+  const map={ueber:'ueber','ueber-mich':'ueber',about:'ueber',termin:'termin',termine:'termin',buchen:'termin',avd:'avd',altersvorsorgedepot:'avd',ganzheitlich:'ganz',ganz:'ganz',bu:'bu',rente:'rente',immo:'immo',pkv:'pkv',gkv:'pkv',krankenversicherung:'pkv',kinder:'kinder',plan:'plan',zukunftsplan:'plan',impressum:'impressum',datenschutz:'datenschutz'};
   const h=location.hash.slice(1).toLowerCase(); if(map[h]) show(map[h]);
 
   // Rentenlücken-Rechner
