@@ -1189,6 +1189,7 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
 .pk-lines{margin-top:16px;display:grid;gap:8px}
 .pk-ln{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:10px 12px;border-radius:12px;background:#f5f5f7;color:#1d1d1f}
 .pk-ln b{white-space:nowrap}
+.pk-ln.pk-mehr{background:rgba(255,159,10,.1)}.pk-ln.pk-mehr b{color:#b26a00}
 .pk-ln.pk-ag{background:rgba(31,164,99,.08)}.pk-ln.pk-ag b{color:#1fa463}
 .pk-badge{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;font-size:.88rem;line-height:1.45}
 .pk-badge i{font-style:normal;font-weight:800}
@@ -1987,7 +1988,7 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
             <div class="pk-f"><div class="pk-row"><label for="pk-kids">Kinder</label><output id="pk-kidsO"></output></div>
               <input type="range" id="pk-kids" min="0" max="5" step="1" value="1"><div class="pk-hint">Wichtig für die Pflegeversicherung: Kinderlose zahlen mehr, ab dem 2. Kind wird es günstiger.</div></div>
             <div class="pk-f"><div class="pk-row"><label for="pk-zb">Zusatzbeitrag deiner Kasse</label><output id="pk-zbO"></output></div>
-              <input type="range" id="pk-zb" min="2" max="4.4" step="0.1" value="2.9"><div class="pk-hint">2,9 % ist der offizielle Durchschnitt. Viele Kassen verlangen tatsächlich mehr.</div></div>
+              <input type="range" id="pk-zb" min="2" max="4.4" step="0.01" value="2.98"><div class="pk-hint">Voreingestellt: AOK Hessen mit 2,98 %. Der offizielle Bundesdurchschnitt liegt bei 2,9 %.</div></div>
             <div class="pk-f"><div class="pk-row"><label>Jahr</label></div>
               <div class="pk-seg pk-seg2" id="pk-yr"><button type="button" data-v="2026">2026</button><button type="button" data-v="2027" class="on">ab 2027</button></div></div>
           </div>
@@ -2097,7 +2098,7 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
     if(!$('pk-inc')) return;
     const e0=v=>Math.round(v).toLocaleString('de-DE')+' €', e2=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €', pc=v=>v.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2})+' %';
     const r=$('pk-inc'), want=PK.st==='selbst'?'y':'m';
-    if(want!==PK.mode){ PK.keep[PK.mode]=+r.value; PK.mode=want; if(want==='y'){r.min=10000;r.max=150000;r.step=1000;} else {r.min=1000;r.max=12000;r.step=100;} r.value=PK.keep[want]; }
+    if(want!==PK.mode){ PK.keep[PK.mode]=+r.value; PK.mode=want; if(want==='y'){r.min=10000;r.max=150000;r.step=500;} else {r.min=1000;r.max=12000;r.step=100;} r.value=PK.keep[want]; }
     const raw=+r.value, inc=PK.mode==='y'?raw/12:raw, y=PKY[PK.yr], age=+$('pk-age').value, kids=+$('pk-kids').value, zb=+$('pk-zb').value;
     $('pk-incO').textContent=e0(raw); $('pk-ageO').textContent=age+' J.'; $('pk-kidsO').textContent=kids===0?'keine':kids; $('pk-zbO').textContent=pc(zb);
     $('pk-incL').textContent=PK.st==='selbst'?'Gewinn pro Jahr (nicht Umsatz)':'Bruttogehalt pro Monat';
@@ -2113,6 +2114,10 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
     let L='<div class="pk-ln"><span>Krankenversicherung ('+pc(kvRate+zb)+(PK.st==='ang'?', davon deine Hälfte':'')+')</span><b>'+e2(PK.st==='ang'?kv/2:kv)+'</b></div>';
     L+='<div class="pk-ln"><span>Pflegeversicherung'+(kl?' (inkl. Kinderlosenzuschlag)':'')+'</span><b>'+e2(PK.st==='ang'?pvT-base*1.8/100:pvT)+'</b></div>';
     if(PK.st==='ang') L+='<div class="pk-ln pk-ag"><span>+ Arbeitgeber zahlt zusätzlich</span><b>'+e2(ag)+'</b></div><div class="pk-ln"><span>Gesamtbeitrag an die Kasse</span><b>'+e2(total)+'</b></div>';
+    if(PK.st==='selbst'){
+      const per=capped?0:1000*(kvRate+zb+pv)/100;
+      L+='<div class="pk-ln pk-mehr"><span>Pro 1.000 € mehr Gewinn im Jahr</span><b>'+(capped?'kein Aufschlag mehr':'+ '+e0(per)+' im Jahr')+'</b></div>';
+    }
     $('pk-lines').innerHTML=L;
     const B=[]; let t='';
     if(capped) B.push(['info','Dein Einkommen liegt über der Beitragsbemessungsgrenze von '+e0(y.bbg)+'/Monat. Du zahlst bereits den Höchstbeitrag.']);
@@ -2125,7 +2130,7 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
     $('pk-badges').innerHTML=B.map(b=>'<div class="pk-badge pk-'+b[0]+'">'+b[1]+'</div>').join('');
     const st={ang:'angestellt',selbst:'selbstständig',beamt:'verbeamtet'}[PK.st];
     waOverride='Hallo Sascha, ich habe den GKV-Rechner genutzt: '+st+', '+(PK.mode==='y'?e0(raw)+' Gewinn im Jahr':e0(inc)+' im Monat')+', '+age+' Jahre, '+(kids?kids+' Kind(er)':'keine Kinder')+'. In der GKV zahle ich laut Rechner ca. '+e0(own)+' im Monat. '+t+' Ich möchte prüfen lassen, ob die PKV für mich passt.';
-    $('pk-note').textContent='Modellrechnung, keine Beratung. '+y.src+': Beitragsbemessungsgrenze '+e2(y.bbg)+'/Monat, Versicherungspflichtgrenze '+e0(y.jaeg)+'/Jahr, allgemeiner Beitragssatz 14,6 % (Beamt:innen ermäßigt 14,0 %), durchschnittlicher Zusatzbeitrag 2,9 %, Pflegeversicherung 3,6 % (Arbeitgeber 1,8 %), Kinderlosenzuschlag 0,6 % ab 23 Jahren, Abschlag 0,25 % je Kind ab dem 2. Kind (vereinfacht: alle Kinder unter 25). Mindestbemessungsgrundlage für freiwillig Versicherte 1.318,33 €/Monat (Wert 2026). Für freiwillig Versicherte zählen auch Einnahmen wie Mieten oder Kapitalerträge. Beihilfesätze unterscheiden sich je nach Dienstherr und Familiensituation.';
+    $('pk-note').textContent='Modellrechnung, keine Beratung. '+y.src+': Beitragsbemessungsgrenze '+e2(y.bbg)+'/Monat, Versicherungspflichtgrenze '+e0(y.jaeg)+'/Jahr, allgemeiner Beitragssatz 14,6 % (Beamt:innen ermäßigt 14,0 %), Zusatzbeitrag voreingestellt mit 2,98 % (AOK Hessen, Durchschnitt 2,9 %), Pflegeversicherung 3,6 % (Arbeitgeber 1,8 %), Kinderlosenzuschlag 0,6 % ab 23 Jahren, Abschlag 0,25 % je Kind ab dem 2. Kind (vereinfacht: alle Kinder unter 25). Mindestbemessungsgrundlage für freiwillig Versicherte 1.318,33 €/Monat (Wert 2026). Für freiwillig Versicherte zählen auch Einnahmen wie Mieten oder Kapitalerträge. Beihilfesätze unterscheiden sich je nach Dienstherr und Familiensituation.';
     if(cur==='pkv') setCta(topics.find(x=>x.dataset.topic==='pkv'));
   }
   // 10-Sekunden-Test (BU & Rente)
