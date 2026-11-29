@@ -94,9 +94,6 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
           <input type="range" id="zb" min="2" max="4.4" step="0.1" value="2.9">
           <div class="hint">2,9 % ist der offizielle Durchschnitt. Viele Kassen verlangen tatsächlich mehr.</div>
         </div>
-        <div class="f" id="kgW" hidden><div class="row"><label>Mit Krankengeld?</label></div>
-          <div class="seg two" id="kg"><button data-v="1" class="on">ja (14,6 %)</button><button data-v="0">nein (14,0 %)</button></div>
-        </div>
         <div class="f"><div class="row"><label>Jahr</label></div>
           <div class="seg two" id="yr"><button data-v="2026">2026</button><button data-v="2027" class="on">ab 2027</button></div>
         </div>
@@ -156,22 +153,25 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 (function(){
   const Y={2026:{bbg:5812.5,jaeg:77400,min:1318.33,src:'Werte 2026'},2027:{bbg:6375,jaeg:84150,min:1318.33,src:'Werte 2027 laut Kabinettsbeschluss vom 7.10.2026 (Bundesrat steht noch aus)'}};
   const $=id=>document.getElementById(id);
-  const S={st:'ang',kg:1,yr:2027};
+  const S={st:'ang',yr:2027};
   const eur=v=>v.toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDigits:0})+' €';
   const eur2=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
   const pct=v=>v.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2})+' %';
   function seg(id,key,num){ $(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ $(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); S[key]=num?+b.dataset.v:b.dataset.v; calc(); })); }
-  seg('st','st'); seg('kg','kg',true); seg('yr','yr',true);
+  seg('st','st'); seg('yr','yr',true);
+  let mode='m'; const keep={m:4500,y:50000};
   ['inc','age','kids','zb'].forEach(id=>$(id).addEventListener('input',calc));
   function calc(){
-    const y=Y[S.yr], inc=+$('inc').value, age=+$('age').value, kids=+$('kids').value, zb=+$('zb').value;
-    $('incO').textContent=eur(inc); $('ageO').textContent=age+' J.'; $('kidsO').textContent=kids===0?'keine':kids; $('zbO').textContent=pct(zb);
-    $('kgW').hidden=S.st!=='selbst';
-    $('incL').textContent=S.st==='selbst'?'Gewinn pro Monat (vor Steuern)':'Bruttogehalt pro Monat';
-    $('incH').textContent=S.st==='selbst'?'Laut Steuerbescheid. Ohne Nachweis berechnet die Kasse den Höchstbeitrag.':S.st==='beamt'?'Deine Bruttobezüge pro Monat.':'Inklusive anteiliger Sonderzahlungen wie Urlaubs- oder Weihnachtsgeld.';
+    const r=$('inc'), want=S.st==='selbst'?'y':'m';
+    if(want!==mode){ keep[mode]=+r.value; mode=want; if(mode==='y'){r.min=10000;r.max=150000;r.step=1000;} else {r.min=1000;r.max=12000;r.step=100;} r.value=keep[mode]; }
+    const raw=+r.value, inc=mode==='y'?raw/12:raw;
+    const y=Y[S.yr], age=+$('age').value, kids=+$('kids').value, zb=+$('zb').value;
+    $('incO').textContent=eur(raw); $('ageO').textContent=age+' J.'; $('kidsO').textContent=kids===0?'keine':kids; $('zbO').textContent=pct(zb);
+    $('incL').textContent=S.st==='selbst'?'Gewinn pro Jahr (nicht Umsatz)':'Bruttogehalt pro Monat';
+    $('incH').textContent=S.st==='selbst'?'Dein Gewinn laut Steuerbescheid. Ohne Nachweis berechnet die Kasse den Höchstbeitrag. Gerechnet wird mit 14,6 % inklusive Krankengeld.':S.st==='beamt'?'Deine Bruttobezüge pro Monat.':'Inklusive anteiliger Sonderzahlungen wie Urlaubs- oder Weihnachtsgeld.';
     let base=Math.min(inc,y.bbg); const capped=inc>=y.bbg;
     let floor=false; if(S.st!=='ang'&&base<y.min){base=y.min;floor=true;}
-    const kvRate=S.st==='ang'?14.6:S.st==='selbst'?(S.kg?14.6:14.0):14.0;
+    const kvRate=S.st==='beamt'?14.0:14.6;
     let pv=3.6; const kinderlos=kids===0&&age>=23; if(kinderlos) pv+=0.6; if(kids>=2) pv-=(Math.min(kids,5)-1)*0.25;
     const kv=base*(kvRate+zb)/100, pvT=base*pv/100, total=kv+pvT;
     let own,ag=0;
@@ -196,7 +196,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
     else { B.push(['ok','<i>✓</i><span>Als Beamt:in zahlst du in der GKV den vollen Beitrag allein. In der PKV übernimmt die Beihilfe meist 50 bis 80 % der Kosten, du versicherst nur den Rest.</span>']); pkvTxt='Ich bin verbeamtet.'; }
     $('badges').innerHTML=B.map(b=>'<div class="badge '+b[0]+'">'+b[1]+'</div>').join('');
     const st={ang:'angestellt',selbst:'selbstständig',beamt:'verbeamtet'}[S.st];
-    const msg='Hallo Sascha, ich habe den GKV-Rechner genutzt: '+st+', '+eur(inc)+' im Monat, '+age+' Jahre, '+(kids?kids+' Kind(er)':'keine Kinder')+'. In der GKV zahle ich laut Rechner ca. '+eur(own)+' im Monat. '+pkvTxt+' Ich möchte prüfen lassen, ob die PKV für mich passt.';
+    const msg='Hallo Sascha, ich habe den GKV-Rechner genutzt: '+st+', '+(mode==='y'?eur(raw)+' Gewinn im Jahr':eur(inc)+' im Monat')+', '+age+' Jahre, '+(kids?kids+' Kind(er)':'keine Kinder')+'. In der GKV zahle ich laut Rechner ca. '+eur(own)+' im Monat. '+pkvTxt+' Ich möchte prüfen lassen, ob die PKV für mich passt.';
     const href='https://wa.me/491729913891?text='+encodeURIComponent(msg);
     $('cta').href=href; $('cta2').href=href;
     $('note').innerHTML='Modellrechnung, keine Beratung. '+y.src+': Beitragsbemessungsgrenze '+eur2(y.bbg)+'/Monat, Versicherungspflichtgrenze '+eur(y.jaeg)+'/Jahr, allgemeiner Beitragssatz 14,6 % (ermäßigt 14,0 %), durchschnittlicher Zusatzbeitrag 2,9 %, Pflegeversicherung 3,6 % (Arbeitgeber 1,8 %), Kinderlosenzuschlag 0,6 % ab 23 Jahren, Abschlag 0,25 % je Kind ab dem 2. Kind (vereinfacht: alle Kinder unter 25). Mindestbemessungsgrundlage für freiwillig Versicherte 1.318,33 €/Monat (Wert 2026). Für freiwillig Versicherte zählen auch Einnahmen wie Mieten oder Kapitalerträge. Beihilfesätze unterscheiden sich je nach Dienstherr und Familiensituation.';
