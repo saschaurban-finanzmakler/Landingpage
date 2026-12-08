@@ -2209,6 +2209,10 @@ body{display:block!important;font-family:var(--f-body);-webkit-font-smoothing:an
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
   $('close').addEventListener('click',close);
   sheet.addEventListener('click',e=>{ if(e.target===sheet) close(); });
+  // Direktlinks: z. B. saschaurban-finanzmakler.de/#pkv oeffnet den passenden Rechner
+  function fromHash(){ const id=decodeURIComponent(location.hash.slice(1)); if(id && topics.some(x=>x.dataset.topic===id)) show(id); }
+  window.addEventListener('load',fromHash);
+  window.addEventListener('hashchange',fromHash);
   // AVD-Rechner
   const AV={hasR:false,summary:[]};
   const START=2027;
