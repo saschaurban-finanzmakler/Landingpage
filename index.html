@@ -1042,16 +1042,14 @@ html{scroll-behavior:smooth}
 .ap-nav.open .ap-menu{grid-template-rows:1fr}
 .ap-menu-in{overflow:hidden;max-width:1000px;margin:0 auto;width:100%}
 .ap-menu-sc{max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 20px}
-.ap-menu ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-@media (min-width:700px){.ap-menu ul{grid-template-columns:1fr 1fr;gap:4px 16px}}
-.ap-menu a.ap-mi{display:flex;align-items:center;gap:14px;padding:11px 10px;border-radius:14px;color:#2a2622;text-decoration:none;font-size:1.02rem;font-weight:600;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s,background .2s}
-.ap-nav.open .ap-menu a.ap-mi{opacity:1;transform:none;transition-delay:calc(var(--i)*30ms + 60ms),calc(var(--i)*30ms + 60ms),0s}
-.ap-menu a.ap-mi:hover,.ap-menu a.ap-mi:active{background:rgba(0,0,0,.05)}
-.ap-mi .ap-mic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
-.ap-mi .ap-mic svg{width:18px;height:18px}
-.ap-mi small{display:block;font-size:.8rem;font-weight:400;color:#8c847a;margin-top:1px}
-.ap-mi .ap-mchev{margin-left:auto;color:#b3aa9f;font-weight:400}
-.ap-menu-cta{display:flex;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)}
+.ap-menu ul{list-style:none;margin:0;padding:6px 0 0;display:block}
+@media (min-width:700px){.ap-menu ul{columns:2;column-gap:40px}.ap-menu li{break-inside:avoid}}
+.ap-menu a.ap-mi{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid rgba(0,0,0,.07);color:#2a2622;text-decoration:none;font-family:var(--f-display);font-size:1.3rem;font-weight:600;letter-spacing:-.02em;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1),color .2s}
+.ap-nav.open .ap-menu a.ap-mi{opacity:1;transform:none;transition-delay:calc(var(--i)*25ms + 80ms),calc(var(--i)*25ms + 80ms),0s}
+.ap-menu a.ap-mi:hover,.ap-menu a.ap-mi:active{color:var(--ap-blue)}
+.ap-mi .ap-mchev{width:8px;height:8px;border-top:1.6px solid #b3aa9f;border-right:1.6px solid #b3aa9f;transform:rotate(45deg);margin-right:4px;transition:border-color .2s,transform .2s}
+.ap-menu a.ap-mi:hover .ap-mchev{border-color:var(--ap-blue);transform:translateX(3px) rotate(45deg)}
+.ap-menu-cta{display:flex;gap:10px;margin-top:22px}
 .ap-menu-cta>*{flex:1;text-align:center;font:inherit;font-weight:600;font-size:.95rem;border-radius:980px;padding:12px 14px;cursor:pointer;text-decoration:none;border:0}
 .ap-menu-cta .m-t{background:var(--ap-blue);color:#fff}
 .ap-menu-cta .m-w{background:rgba(0,0,0,.06);color:#2a2622}
@@ -1269,7 +1267,7 @@ html{scroll-behavior:smooth}
     <span class="ap-navr"><button class="ap-pill" data-open="termin">Termin buchen</button><button class="ap-burger" id="ap-burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="ap-menu"><i></i></button></span>
   </div>
   <nav class="ap-menu" id="ap-menu" aria-label="Seitenmenü"><div class="ap-menu-in"><div class="ap-menu-sc">
-    <ul><li><a class="ap-mi" href="#ablauf" style="--i:0;--c:#0071e3"><span class="ap-mic"><svg><use href="#i-way"/></svg></span><span>So läuft’s ab<small>In 5 Schritten zum Finanzkonzept</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#ueber-mich" style="--i:1;--c:#5E5CE6"><span class="ap-mic"><svg><use href="#i-user"/></svg></span><span>Über mich<small>Wer dich berät</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#lagen" style="--i:2;--c:#FF7A6B"><span class="ap-mic"><svg><use href="#i-heart"/></svg></span><span>Wobei ich helfe<small>Absicherung & Vermögen</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#vertraege" style="--i:3;--c:#0A84FF"><span class="ap-mic"><svg><use href="#i-shield"/></svg></span><span>Alle Verträge im Check<small>Was wir für dich prüfen</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#vermoegen" style="--i:4;--c:#1fa463"><span class="ap-mic"><svg><use href="#i-trend"/></svg></span><span>Vermögensaufbau<small>So arbeitet dein Geld für dich</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#stimmen" style="--i:5;--c:#f5a623"><span class="ap-mic"><svg><use href="#i-chat"/></svg></span><span>Kundenstimmen<small>5,0 ★ bei Google</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#zukunftsplan" style="--i:6;--c:#30B0C7"><span class="ap-mic"><svg><use href="#i-book"/></svg></span><span>Zukunftsplan fürs Kind<small>Gratis-Guide, 16 Seiten</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#rechner" style="--i:7;--c:#0071e3"><span class="ap-mic"><svg><use href="#i-grid"/></svg></span><span>Rechner<small>Rente, Immobilie, AVD</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#karriere" style="--i:8;--c:#5E5CE6"><span class="ap-mic"><svg><use href="#i-award"/></svg></span><span>Karriere<small>Werde Teil von Team Urban</small></span><span class="ap-mchev">›</span></a></li><li><a class="ap-mi" href="#kontakt" style="--i:9;--c:#1fa463"><span class="ap-mic"><svg><use href="#i-phone"/></svg></span><span>Kontakt<small>Kostenloses Erstgespräch</small></span><span class="ap-mchev">›</span></a></li></ul>
+    <ul><li><a class="ap-mi" href="#ablauf" style="--i:0"><span>So läuft’s ab</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#ueber-mich" style="--i:1"><span>Über mich</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#lagen" style="--i:2"><span>Wobei ich helfe</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#vertraege" style="--i:3"><span>Alle Verträge im Check</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#vermoegen" style="--i:4"><span>Vermögensaufbau</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#stimmen" style="--i:5"><span>Kundenstimmen</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#zukunftsplan" style="--i:6"><span>Zukunftsplan fürs Kind</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#rechner" style="--i:7"><span>Rechner</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#karriere" style="--i:8"><span>Karriere</span><span class="ap-mchev" aria-hidden="true"></span></a></li><li><a class="ap-mi" href="#kontakt" style="--i:9"><span>Kontakt</span><span class="ap-mchev" aria-hidden="true"></span></a></li></ul>
     <div class="ap-menu-cta"><button class="m-t" data-open="termin">Termin buchen</button><a class="m-w" href="https://wa.me/491729913891?text=Hallo%20Sascha%2C%20ich%20habe%20eine%20Frage." target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
   </div></div></nav>
 </header>
@@ -1277,7 +1275,6 @@ html{scroll-behavior:smooth}
 
 <main class="ap">
   <section class="ap-hero">
-    <p class="ap-eye rv-up">Versicherungsmakler in Wabern · für junge Familien</p>
     <h1 class="rv-up" style="--d:.08s">Heute startet<br>deine Zukunft.</h1>
     <p class="ap-grad rv-up" style="--d:.16s">Wir bringen Ordnung in deine Finanzen.</p>
     <a class="ap-stars rv-up" style="--d:.32s" href="https://g.page/r/CeoNk5h9mBWgEBE" target="_blank" rel="noopener noreferrer"><b>5,0</b><i>★★★★★</i><span>111 Google-Bewertungen</span></a>
