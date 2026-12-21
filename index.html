@@ -1187,6 +1187,10 @@ html{scroll-behavior:smooth}
 .ap-app-txt .ap-kick{margin:0 0 4px}
 .ap-app-txt b{display:block;font-family:var(--f-display);font-size:1.25rem;letter-spacing:-.02em;margin-bottom:6px}
 .ap-app-txt span{color:#55606F;line-height:1.45;font-size:.95rem}
+.ap-app:has(.ap-app-foto){grid-template-columns:270px 1fr;gap:26px}
+.ap-app-fig{margin:0;min-width:0}.ap-app-fig figcaption{margin-top:7px;font-size:.78rem;color:#667089;text-align:center}
+.ap-app-foto{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+@media(max-width:619px){.ap-app:has(.ap-app-foto){grid-template-columns:minmax(0,1fr);gap:18px}}
 .ap-app+.ap-free{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.ap-app.in .ap-app-row{animation:none}}
 
@@ -1332,15 +1336,7 @@ html{scroll-behavior:smooth}
         <li class="rv-up"><span class="ap-n">5</span><div><b>Ich bleibe an deiner Seite</b><p>Ich betreue deine Verträge auch danach und begleite dich, wenn es ernst wird. Alles Wichtige hast du jederzeit in unserer Finanzmanager-App.</p></div></li>
       </ol>
       <div class="ap-app rv-up">
-        <div class="ap-app-ph" aria-hidden="true">
-          <div class="ap-app-bar"></div>
-          <div class="ap-app-hd"><b>Verträge</b><small><em>4 aktiv</em><em>108 €/Mon.</em></small></div>
-          <div class="ap-app-row" style="--d:0s"><i style="--c:#E6C27A"></i><span><b>Haftpflicht</b><small>neues Dokument</small></span></div>
-          <div class="ap-app-row" style="--d:.15s"><i style="--c:#E6C27A"></i><span><b>Zahnzusatz</b><small>20 €/Mon.</small></span></div>
-          <div class="ap-app-row" style="--d:.3s"><i style="--c:#0B1E3A"></i><span><b>Unfall</b><small>aktiv</small></span></div>
-          <div class="ap-app-row" style="--d:.45s"><i style="--c:#1fa463"></i><span><b>Kfz</b><small>aktiv</small></span></div>
-          <div class="ap-app-nav"><span class="on"></span><span></span><span></span><span></span></div>
-        </div>
+        <figure class="ap-app-fig"><img class="ap-app-foto" src="img/app-foto.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Sascha Urban hält sein Handy in die Kamera, darauf die Vertragsübersicht der FINANZmanager-App"><figcaption>Beispielansicht</figcaption></figure>
         <div class="ap-app-txt">
           <p class="ap-kick">FINANZmanager-App</p>
           <b>Alle Verträge. Eine App.</b>
