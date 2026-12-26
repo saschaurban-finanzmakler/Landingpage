@@ -2126,9 +2126,11 @@ html{scroll-behavior:smooth}
         <p>Für die Terminbuchung nutze ich den Dienst Zeeg der Zeeg GmbH, Friedrichstr. 155, 10117 Berlin. Wenn du auf einen Buchungslink klickst, öffnet sich die Buchungsseite von Zeeg. Erst dort gibst du Daten ein, etwa Name, E-Mail-Adresse, Telefonnummer und gewünschten Termin. Diese Daten verarbeite ich zur Vereinbarung und Durchführung des Gesprächs (Art. 6 Abs. 1 lit. b DSGVO). Zeeg verarbeitet sie in meinem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO) und gleicht den Termin mit meinem Kalender ab. Weitere Informationen: <a href="https://zeeg.me/de/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Zeeg</a>.</p>
         <h3>8. Links zu Instagram und Google</h3>
         <p>Die Links zu meinen Instagram-Videos und zur Google-Bewertung sind normale Verlinkungen. Daten werden erst übertragen, wenn du sie anklickst; dann gelten die Datenschutzbestimmungen von Meta bzw. Google.</p>
-        <h3>9. Deine Rechte</h3>
+        <h3>9. Reichweitenmessung mit GoatCounter</h3>
+        <p>Ich nutze GoatCounter, um zu sehen, wie viele Besucher meine Seiten aufrufen und woher sie kommen (z. B. von Instagram). GoatCounter setzt keine Cookies, speichert keine IP-Adressen und erstellt keine Nutzerprofile; Besuche werden nur anonym und aggregiert gezählt, die Server stehen in der EU. Rechtsgrundlage ist mein berechtigtes Interesse an einer datensparsamen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO). Ein Cookie-Banner ist dafür nicht erforderlich.</p>
+        <h3>10. Deine Rechte</h3>
         <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Wende dich dafür an die oben genannten Kontaktdaten.</p>
-        <h3>10. Beschwerderecht</h3>
+        <h3>11. Beschwerderecht</h3>
         <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden.</p>
         <p class="stand">Stand: November 2026</p>
       </section>
@@ -2425,7 +2427,7 @@ html{scroll-behavior:smooth}
     d.append('_subject','Neue Anfrage AVD-Rechner: '+($('avd-name').value.trim()||email));
     const btn=$('avd-send'); btn.disabled=true; btn.textContent='Wird gesendet …'; msg.textContent='';
     fetch('https://forms.formward.eu/f/b3d5d249-f363-4b90-a021-cfd23a1507c6',{method:'POST',body:d,headers:{'Accept':'application/json'}})
-      .then(r=>{ if(!r.ok) throw 0; msg.textContent='Danke! Dein Ergebnis ist bei mir angekommen. Ich melde mich in der Regel innerhalb von 24 Stunden.'; btn.textContent='Gesendet ✓'; })
+      .then(r=>{ if(!r.ok) throw 0; msg.textContent='Danke! Dein Ergebnis ist bei mir angekommen. Ich melde mich in der Regel innerhalb von 24 Stunden.'; btn.textContent='Gesendet ✓'; if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.host+'/avd-formular-gesendet',event:true}); })
       .catch(()=>{ msg.textContent='Das hat leider nicht geklappt. Schreib mir bitte per WhatsApp oder E-Mail: sascha.urban@trinity-finanz.de'; btn.disabled=false; btn.textContent='Ergebnis direkt an Sascha senden'; });
   });
   avKids(); avd();
@@ -3087,6 +3089,19 @@ $$(C.live||'').forEach(function(i){
   i.addEventListener('blur',function(){upd(true)});
 });
 })();
+</script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script>
+<script data-goatcounter="https://saschaurban-finanzmakler.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]'); if(!a||!window.goatcounter||!goatcounter.count) return;
+  var h=a.href, ev=null;
+  if(h.indexOf('wa.me/')>-1) ev='whatsapp-klick';
+  else if(h.indexOf('zeeg.me/')>-1) ev='termin-klick';
+  else if(h.indexOf('tel:')===0) ev='anruf-klick';
+  else if(h.indexOf('instagram.com/')>-1) ev='instagram-klick';
+  if(ev) goatcounter.count({path:location.host+'/'+ev,event:true});
+});
 </script>
 </body>
 </html>
