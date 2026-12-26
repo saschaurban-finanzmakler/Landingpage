@@ -1859,10 +1859,14 @@ html{scroll-behavior:smooth}
           <p class="av-note">Tippe unten auf „Ergebnis per WhatsApp senden“. WhatsApp öffnet sich mit deiner fertigen Nachricht, du musst sie nur noch absenden.</p>
           <p class="hint" id="avd-err" hidden>Bitte gib deine Telefonnummer ein, damit ich dich anrufen kann.</p>
           <div class="av-mail">
-            <strong>Du nutzt kein WhatsApp?</strong>
-            <p>Kopiere dein Ergebnis und schick es per E-Mail an <b id="avd-addr">sascha.urban@trinity-finanz.de</b>.</p>
-            <div class="av-btns"><button type="button" class="btn av-ghost" id="avd-copy">Ergebnis kopieren</button><button type="button" class="btn av-ghost" id="avd-copy-addr">Adresse kopieren</button></div>
+            <strong>Du nutzt kein WhatsApp? Ergebnis direkt senden:</strong>
+            <form class="form" id="avd-send-form" style="margin-top:4px">
+              <div><label for="avd-email">Deine E-Mail-Adresse</label><input id="avd-email" type="email" autocomplete="email" inputmode="email" placeholder="name@beispiel.de"></div>
+            </form>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--ink-2);line-height:1.45"><input id="avd-consent" type="checkbox" style="margin-top:3px;flex:none;width:18px;height:18px"><span id="avd-consent-txt">Ja, Sascha darf mich zu meinem Ergebnis per E-Mail (und ggf. telefonisch, wenn ich Anruf gewählt habe) kontaktieren. Widerruf jederzeit möglich.</span></label>
+            <div class="av-btns"><button type="button" class="btn" id="avd-send">Ergebnis direkt an Sascha senden</button></div>
             <p class="av-note" id="avd-msg" aria-live="polite"></p>
+            <p class="av-note">Lieber selbst schicken? <a href="mailto:sascha.urban@trinity-finanz.de?subject=Mein%20AVD-Rechner-Ergebnis" style="color:var(--teal-2)">E-Mail an sascha.urban@trinity-finanz.de</a> oder <button type="button" id="avd-copy" style="background:none;border:0;padding:0;color:var(--teal-2);font:inherit;cursor:pointer;text-decoration:underline">Ergebnis kopieren</button>.</p>
             <textarea id="avd-text" readonly rows="7" hidden aria-label="Dein Ergebnis als Text"></textarea>
           </div>
         </div>
@@ -2113,16 +2117,18 @@ html{scroll-behavior:smooth}
         <h3>3. Schriftarten</h3>
         <p>Die verwendeten Schriftarten sind lokal eingebunden. Es wird keine Verbindung zu Servern von Google oder anderen Schriftanbietern aufgebaut.</p>
         <h3>4. Rechner und Checks</h3>
-        <p>Die Eingaben im BU-Rechner, im 10-Sekunden-Test, im Rentenrechner, im AVD-Rechner und im Immobilien-Check werden ausschließlich in deinem Browser berechnet. Sie werden nicht gespeichert und nicht an mich übertragen, solange du sie nicht selbst per WhatsApp an mich sendest.</p>
-        <h3>5. Kontakt per WhatsApp</h3>
+        <p>Die Eingaben im BU-Rechner, im 10-Sekunden-Test, im Rentenrechner, im AVD-Rechner und im Immobilien-Check werden ausschließlich in deinem Browser berechnet. Sie werden nicht gespeichert und nicht an mich übertragen, solange du sie nicht selbst per WhatsApp oder über das Ergebnis-Formular an mich sendest.</p>
+        <h3>5. Ergebnis-Formular (AVD-Rechner)</h3>
+        <p>Wenn du dein Rechner-Ergebnis über das Formular an mich sendest, übermittelst du mir deinen Namen, deine E-Mail-Adresse, ggf. deine Telefonnummer, dein Thema und die Ergebniswerte. Ich nutze diese Angaben, um deine Anfrage zu beantworten und eine Beratung anzubahnen (Art. 6 Abs. 1 lit. b DSGVO); für die Kontaktaufnahme per E-Mail oder Telefon holst du mit dem Häkchen im Formular deine Einwilligung ein (Art. 6 Abs. 1 lit. a DSGVO, § 7 UWG), die du jederzeit widerrufen kannst. Für die Übermittlung nutze ich den Formulardienst Formward (Betreiber mit Sitz in Schweden, Hosting in der EU), der die Daten in meinem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags verarbeitet und mir per E-Mail zustellt.</p>
+        <h3>6. Kontakt per WhatsApp</h3>
         <p>Die Schaltflächen öffnen WhatsApp mit einem vorformulierten Text. Erst wenn du die Nachricht absendest, werden deine Nachricht, deine Telefonnummer und dein Profilname an mich übermittelt. WhatsApp wird betrieben von der WhatsApp Ireland Ltd., Merrion Road, Dublin 4, Irland; dabei können Daten in die USA übertragen werden. Ich verarbeite deine Anfrage zur Bearbeitung und zur Anbahnung einer Beratung (Art. 6 Abs. 1 lit. b DSGVO). Alternativ erreichst du mich per E-Mail oder Telefon.</p>
-        <h3>6. Online-Terminbuchung über Zeeg</h3>
+        <h3>7. Online-Terminbuchung über Zeeg</h3>
         <p>Für die Terminbuchung nutze ich den Dienst Zeeg der Zeeg GmbH, Friedrichstr. 155, 10117 Berlin. Wenn du auf einen Buchungslink klickst, öffnet sich die Buchungsseite von Zeeg. Erst dort gibst du Daten ein, etwa Name, E-Mail-Adresse, Telefonnummer und gewünschten Termin. Diese Daten verarbeite ich zur Vereinbarung und Durchführung des Gesprächs (Art. 6 Abs. 1 lit. b DSGVO). Zeeg verarbeitet sie in meinem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO) und gleicht den Termin mit meinem Kalender ab. Weitere Informationen: <a href="https://zeeg.me/de/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Zeeg</a>.</p>
-        <h3>7. Links zu Instagram und Google</h3>
+        <h3>8. Links zu Instagram und Google</h3>
         <p>Die Links zu meinen Instagram-Videos und zur Google-Bewertung sind normale Verlinkungen. Daten werden erst übertragen, wenn du sie anklickst; dann gelten die Datenschutzbestimmungen von Meta bzw. Google.</p>
-        <h3>8. Deine Rechte</h3>
+        <h3>9. Deine Rechte</h3>
         <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Wende dich dafür an die oben genannten Kontaktdaten.</p>
-        <h3>9. Beschwerderecht</h3>
+        <h3>10. Beschwerderecht</h3>
         <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden.</p>
         <p class="stand">Stand: November 2026</p>
       </section>
@@ -2401,8 +2407,26 @@ html{scroll-behavior:smooth}
     const t=avMsg(); $('avd-text').value=t; $('avd-text').hidden=false;
     avCopy(t,'Ergebnis kopiert. Füge es in eine E-Mail an sascha.urban@trinity-finanz.de ein.',()=>{$('avd-text').select();$('avd-msg').textContent='Text ist markiert. Bitte kopieren und per E-Mail senden.';});
   });
-  $('avd-copy-addr').addEventListener('click',()=>{
-    avCopy('sascha.urban@trinity-finanz.de','E-Mail-Adresse kopiert.',()=>{const r=document.createRange();r.selectNodeContents($('avd-addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('avd-msg').textContent='Adresse ist markiert. Bitte kopieren.';});
+  $('avd-send').addEventListener('click',()=>{
+    const email=$('avd-email').value.trim(), msg=$('avd-msg');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent='Bitte gib eine gültige E-Mail-Adresse ein.'; $('avd-email').focus(); return; }
+    if(!$('avd-consent').checked){ msg.textContent='Bitte setze noch das Häkchen, damit ich mich melden darf.'; return; }
+    if($('avd-way').value==='call'&&$('avd-phone').value.replace(/\D/g,'').length<6){ msg.textContent='Bitte gib oben deine Telefonnummer ein, damit ich dich anrufen kann.'; return; }
+    const d=new FormData();
+    d.append('name',$('avd-name').value.trim());
+    d.append('email',email);
+    d.append('telefon',$('avd-phone').value.trim());
+    d.append('kontaktweg',$('avd-way').value==='call'?'Anruf':'E-Mail');
+    d.append('thema',$('avd-topic').value);
+    d.append('ergebnis',AV.summary.join('\n'));
+    d.append('einwilligung_text',$('avd-consent-txt').textContent.trim());
+    d.append('einwilligung_zeitpunkt',new Date().toISOString());
+    d.append('einwilligung_quelle',location.href);
+    d.append('_subject','Neue Anfrage AVD-Rechner: '+($('avd-name').value.trim()||email));
+    const btn=$('avd-send'); btn.disabled=true; btn.textContent='Wird gesendet …'; msg.textContent='';
+    fetch('https://forms.formward.eu/f/b3d5d249-f363-4b90-a021-cfd23a1507c6',{method:'POST',body:d,headers:{'Accept':'application/json'}})
+      .then(r=>{ if(!r.ok) throw 0; msg.textContent='Danke! Dein Ergebnis ist bei mir angekommen. Ich melde mich in der Regel innerhalb von 24 Stunden.'; btn.textContent='Gesendet ✓'; })
+      .catch(()=>{ msg.textContent='Das hat leider nicht geklappt. Schreib mir bitte per WhatsApp oder E-Mail: sascha.urban@trinity-finanz.de'; btn.disabled=false; btn.textContent='Ergebnis direkt an Sascha senden'; });
   });
   avKids(); avd();
 
