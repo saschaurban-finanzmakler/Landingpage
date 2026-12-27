@@ -3103,5 +3103,73 @@ document.addEventListener('click',function(e){
   if(ev) goatcounter.count({path:location.host+'/'+ev,event:true});
 });
 </script>
+<!-- Muse Motion: Scroll-Fortschritt, Button-Glanz, Karten-Tilt, Kick-Linien, FAQ-Fade, Hero-Parallax, Marquee-Pause -->
+<style id="mm-css">
+#mm-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:999;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mm-a,#2d7dd2),var(--mm-b,#7cc4ff));pointer-events:none}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:84px}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .65s ease;pointer-events:none}
+.btn:hover::after{left:125%}
+.mm-tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
+.mm-tilt:hover{box-shadow:0 22px 44px -22px rgba(11,30,58,.35)}
+.ap-kick::after,.kick::after{content:"";display:block;width:46px;height:3px;border-radius:3px;margin:10px auto 0;background:linear-gradient(90deg,var(--mm-a,#2d7dd2),var(--mm-b,#7cc4ff));transform:scaleX(0);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s}
+.ap-kick.mm-in::after,.kick.mm-in::after{transform:scaleX(1)}
+details>summary{cursor:pointer}
+details[open]>*:not(summary){animation:mm-fade .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes mm-fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ap-marq:hover .ap-marq-t{animation-play-state:paused}
+.ap-heroimg img,.himg img{will-change:transform}
+@media (prefers-reduced-motion:reduce){
+#mm-progress{display:none}
+html{scroll-behavior:auto}
+.btn::after{display:none}
+.mm-tilt{transition:none}
+.ap-kick::after,.kick::after{transform:scaleX(1);transition:none}
+details[open]>*:not(summary){animation:none}
+.ap-heroimg img,.himg img{transform:none!important}
+}
+</style>
+<script id="mm-js">
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var immo=location.hostname.indexOf('immostressfrei')>-1;
+document.documentElement.style.setProperty('--mm-a',immo?'#c9a24b':'#2d7dd2');
+document.documentElement.style.setProperty('--mm-b',immo?'#e6c27a':'#7cc4ff');
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+// Scroll-Fortschritt + Hero-Parallax
+var bar=document.createElement('div');bar.id='mm-progress';document.body.appendChild(bar);
+var heroImg=document.querySelector('.ap-heroimg img,.himg img');
+var ticking=false;
+function onScroll(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  if(heroImg&&!reduce&&scrollY<innerHeight){
+    heroImg.style.transform='translateY('+(scrollY*0.045).toFixed(1)+'px) scale(1.04)';
+  }
+  ticking=false;
+}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+// Kick-Linien einzeichnen
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('mm-in');io.unobserve(e.target)}})},{threshold:.4});
+  $$('.ap-kick,.kick').forEach(function(el){io.observe(el)});
+}else{$$('.ap-kick,.kick').forEach(function(el){el.classList.add('mm-in')})}
+// Karten-Tilt nur mit Maus
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  $$('.tile,.ap-q,.ab-card,.ix-card,.pk-card,.rl-card,.ap-local,.ap-free').forEach(function(card){
+    card.classList.add('mm-tilt');
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='perspective(900px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*5).toFixed(2)+'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave',function(){card.style.transform=''});
+  });
+}
+})();
+</script>
 </body>
 </html>
