@@ -3216,5 +3216,145 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 }
 })();
 </script>
+<!-- Muse Animationen 2: Tab Pill Glide (erweitert), Velocity Tilt, Button to Progress, Toggle Squash, Skeleton Handoff -->
+<style id="ma-css">
+.ma-tabs{position:relative!important}
+.ma-tabs>button{position:relative;z-index:1}
+.ma-tabs>.ma-ind{position:absolute;z-index:0;left:0;top:0;pointer-events:none;transition:transform .5s cubic-bezier(.34,1.35,.4,1),width .5s cubic-bezier(.34,1.35,.4,1),height .4s cubic-bezier(.34,1.35,.4,1);box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}
+.ma-bubble{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-100%) rotate(0deg);transform-origin:50% 130%;background:var(--ma-a,#2d7dd2);color:#fff;font-weight:800;font-size:.82rem;line-height:1;padding:7px 11px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .18s ease;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
+.ma-bubble.on{opacity:1}
+.ma-bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.ma-rel{position:relative!important}
+.ma-btn{position:relative!important;overflow:hidden}
+.ma-btn::before{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--ma-a,#2d7dd2),var(--ma-b,#7cc4ff));transform-origin:0 50%;transform:scaleX(var(--ma-p,0));transition:transform .25s ease}
+.ma-btn.ma-done::before{background:#2fa86b}
+@keyframes ma-squash{0%{scale:1 1}35%{scale:1.06 .9}65%{scale:.97 1.05}100%{scale:1 1}}
+.ma-squash{animation:ma-squash .38s cubic-bezier(.34,1.6,.4,1)}
+input[type=checkbox].ma-squash{animation-duration:.32s}
+.ma-card{position:relative;overflow:hidden}
+.ma-card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .55s ease;background:linear-gradient(100deg,rgba(140,160,185,.28) 40%,rgba(220,232,245,.55) 50%,rgba(140,160,185,.28) 60%);background-size:220% 100%}
+.ma-card.ma-skel::before{opacity:1;animation:ma-shimmer 1s linear infinite}
+@keyframes ma-shimmer{from{background-position:130% 0}to{background-position:-90% 0}}
+@media (prefers-reduced-motion:reduce){
+.ma-tabs>.ma-ind{transition:none}
+.ma-bubble{display:none}
+.ma-btn::before{transition:none}
+.ma-squash{animation:none}
+.ma-card::before{display:none}
+}
+</style>
+<script id="ma-js">
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var immo=location.hostname.indexOf('immostressfrei')>-1;
+document.documentElement.style.setProperty('--ma-a',immo?'#c9a24b':'#2d7dd2');
+document.documentElement.style.setProperty('--ma-b',immo?'#e6c27a':'#7cc4ff');
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+/* 1) Tab Pill Glide – weitere Segment-Steuerungen (Haupt-Tabs laufen schon ueber mi) */
+[{sel:'.rl-seg',active:'.on'},{sel:'.bx-seg',active:'.on'},{sel:'.av-seg',active:'[aria-pressed="true"]'}].forEach(function(cfg){
+  $$(cfg.sel).forEach(function(box){
+    var ind=null;
+    var act=function(){return box.querySelector(cfg.active)};
+    var move=function(){if(!ind)return;var b=act();if(!b||!b.offsetWidth)return;ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)'};
+    var init=function(){
+      if(ind)return move();var a=act();if(!a)return;
+      var cs=getComputedStyle(a);ind=document.createElement('span');
+      ind.className='ma-ind';ind.style.background=cs.backgroundColor;ind.style.borderRadius=cs.borderRadius;
+      box.insertBefore(ind,box.firstChild);box.classList.add('ma-tabs');
+      var st=document.createElement('style');st.textContent=cfg.sel+'.ma-tabs '+cfg.active+'{background:transparent!important;border-color:transparent!important;box-shadow:none!important}';document.head.appendChild(st);
+      ind.style.transition='none';move();requestAnimationFrame(function(){requestAnimationFrame(function(){ind.style.transition=''})});
+    };
+    init();
+    new MutationObserver(init).observe(box,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed','hidden']});
+    if('ResizeObserver' in window)new ResizeObserver(function(){if(ind){var t=ind.style.transition;ind.style.transition='none';move();requestAnimationFrame(function(){ind.style.transition=t})}}).observe(box);
+    addEventListener('resize',move);
+  });
+});
+
+/* 2) Velocity Tilt – Wert-Blase an allen Rechner-Slidern */
+if(!reduce){
+  var bubbles=new WeakMap();
+  function bubbleFor(inp){
+    var b=bubbles.get(inp);if(b)return b;
+    b=document.createElement('span');b.className='ma-bubble';b.setAttribute('aria-hidden','true');
+    var p=inp.parentElement;if(!p)return null;
+    p.classList.add('ma-rel');p.appendChild(b);bubbles.set(inp,b);return b;
+  }
+  function outText(inp){
+    var o=document.getElementById(inp.id+'O')||document.getElementById(inp.id+'-out');
+    if(!o&&inp.id){var c=inp.closest('div');if(c)o=c.querySelector('output')}
+    var t=o?o.textContent.trim():'';
+    return t||inp.value;
+  }
+  var last=new WeakMap(),timers=new WeakMap();
+  document.addEventListener('input',function(e){
+    var inp=e.target;if(!inp||inp.type!=='range')return;
+    var b=bubbleFor(inp);if(!b)return;
+    var min=parseFloat(inp.min||0),max=parseFloat(inp.max||100),v=parseFloat(inp.value);
+    var frac=max>min?(v-min)/(max-min):0;
+    var now=performance.now(),prev=last.get(inp),tilt=0;
+    if(prev){var dt=Math.max(now-prev.t,1);tilt=Math.max(-18,Math.min(18,(frac-prev.f)/dt*2600))}
+    last.set(inp,{f:frac,t:now});
+    b.textContent=outText(inp);requestAnimationFrame(function(){b.textContent=outText(inp)});
+    b.style.left=(inp.offsetLeft+frac*inp.offsetWidth)+'px';
+    b.style.top=(inp.offsetTop-8)+'px';
+    b.style.transform='translate(-50%,-100%) rotate('+tilt.toFixed(1)+'deg)';
+    b.classList.add('on');
+    clearTimeout(timers.get(inp));
+    timers.set(inp,setTimeout(function(){b.style.transform='translate(-50%,-100%) rotate(0deg)';b.classList.remove('on')},650));
+  },true);
+}
+
+/* 3) Button to Progress – beobachtet Sende-Buttons, greift nicht in Formulare ein */
+['avd-send','fn-send'].forEach(function(id){
+  var btn=document.getElementById(id);if(!btn)return;
+  btn.classList.add('ma-btn');btn.style.setProperty('--ma-p',0);
+  var raf=0;
+  function animate(to,dur){
+    cancelAnimationFrame(raf);if(reduce){btn.style.setProperty('--ma-p',to);return}
+    var from=parseFloat(getComputedStyle(btn).getPropertyValue('--ma-p'))||0,t0=performance.now();
+    var step=function(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,2.2);btn.style.setProperty('--ma-p',(from+(to-from)*e).toFixed(3));if(p<1)raf=requestAnimationFrame(step)};
+    raf=requestAnimationFrame(step);
+  }
+  new MutationObserver(function(){
+    var txt=btn.textContent||'';
+    if(/Wird gesendet/.test(txt)){btn.classList.remove('ma-done');animate(.9,1400)}
+    else if(/Gesendet/.test(txt)){btn.classList.add('ma-done');animate(1,300);setTimeout(function(){btn.classList.remove('ma-done');btn.style.setProperty('--ma-p',0)},3200)}
+    else if(!btn.disabled){animate(0,300)}
+  }).observe(btn,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+});
+
+/* 4) Toggle Squash – Auswahl-Buttons und Haekchen federn kurz nach */
+if(!reduce){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.fn-opt,.seg button,.av-seg button,.rl-seg button,.bx-seg button');
+    if(!b)return;b.classList.remove('ma-squash');void b.offsetWidth;b.classList.add('ma-squash');
+  },true);
+  document.addEventListener('change',function(e){
+    var c=e.target;if(!c||c.type!=='checkbox')return;
+    c.classList.remove('ma-squash');void c.offsetWidth;c.classList.add('ma-squash');
+  },true);
+  document.addEventListener('animationend',function(e){if(e.target.classList)e.target.classList.remove('ma-squash')},true);
+}
+
+/* 5) Skeleton Handoff – Bewertungskarten schimmern kurz, dann Inhalt */
+if(!reduce&&'IntersectionObserver' in window){
+  var cards=$$('.rv-grid .rv,.gr-q figure');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting)return;io.unobserve(en.target);
+      en.target.classList.add('ma-skel');
+      setTimeout(function(){en.target.classList.remove('ma-skel')},750);
+    });
+  },{threshold:.25});
+  cards.forEach(function(c){
+    var r=c.getBoundingClientRect();
+    if(r.top<innerHeight*.85&&r.bottom>0)return; /* schon sichtbar: nicht verdecken */
+    c.classList.add('ma-card');io.observe(c);
+  });
+}
+})();
+</script>
 </body>
 </html>
